@@ -1,0 +1,4 @@
+# Standard library only (Python 3.10+) for core analysis, SQLite validation, and tests.
+# Optional packages for Excel/DataFrame export if running against raw Kaggle CSV:
+# pandas>=2.0.0
+# openpyxl>=3.1.0

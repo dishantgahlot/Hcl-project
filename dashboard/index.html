@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sales Performance Dashboard | Sample Superstore (2014–2017)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 id="page-title">SALES OVERVIEW</h1>
+        <span class="subtitle">HCL Career Shaper – Project 1 &nbsp;|&nbsp; Retail &amp; E-Commerce</span>
+      </div>
+      <div class="topbar-right">
+        <span class="badge">SAMPLE SUPERSTORE &nbsp;|&nbsp; 2014–2017</span>
+        <nav class="page-tabs" aria-label="Dashboard Pages">
+          <button class="tab-btn active" data-view="overview">Sales Overview</button>
+          <button class="tab-btn" data-view="detail">Product Performance Detail</button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- PAGE 1: SALES OVERVIEW -->
+    <main id="view-overview" class="view active">
+      <section class="slicer-bar" aria-label="Filters">
+        <div class="slicer-group">
+          <label for="year-filter">Order Year</label>
+          <select id="year-filter">
+            <option value="all">All Years (2014–2017)</option>
+            <option value="2014">2014</option>
+            <option value="2015">2015</option>
+            <option value="2016">2016</option>
+            <option value="2017">2017</option>
+          </select>
+        </div>
+        <div class="slicer-group">
+          <label for="category-filter">Category</label>
+          <select id="category-filter">
+            <option value="all">All Categories</option>
+            <option value="Technology">Technology</option>
+            <option value="Office Supplies">Office Supplies</option>
+            <option value="Furniture">Furniture</option>
+          </select>
+        </div>
+        <div class="slicer-group">
+          <label for="trend-mode">Trend View</label>
+          <select id="trend-mode">
+            <option value="yearly">By Year (2014–2017)</option>
+            <option value="monthly">By Month (48 Months)</option>
+          </select>
+        </div>
+        <div class="slicer-hint">Click any product bar to drill through to Product Performance Detail</div>
+      </section>
+
+      <section class="kpi-strip" aria-label="Key Performance Indicators">
+        <article class="kpi-card">
+          <span class="kpi-label">Total Orders</span>
+          <strong class="kpi-value" id="kpi-orders">5,009</strong>
+          <span class="kpi-sub">Distinct Order IDs</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Average Order Value</span>
+          <strong class="kpi-value" id="kpi-aov">$458.61</strong>
+          <span class="kpi-sub">Sales / Distinct Orders</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Total Sales</span>
+          <strong class="kpi-value" id="kpi-sales">$2.30M</strong>
+          <span class="kpi-sub">$2,297,200.86</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Total Profit</span>
+          <strong class="kpi-value" id="kpi-profit">$286.40K</strong>
+          <span class="kpi-sub">$286,397.02</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Units Sold</span>
+          <strong class="kpi-value" id="kpi-units">37,873</strong>
+          <span class="kpi-sub">SUM(Quantity)</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Profit Margin</span>
+          <strong class="kpi-value" id="kpi-margin">12.47%</strong>
+          <span class="kpi-sub">0.12 (Profit / Sales)</span>
+        </article>
+      </section>
+
+      <section class="dashboard-grid">
+        <div class="card chart-card trend-card">
+          <div class="card-header">
+            <h2>Sum of Sales</h2>
+            <span class="card-subtitle" id="trend-subtitle">by Year</span>
+          </div>
+          <div class="chart-container" id="trend-chart"></div>
+        </div>
+
+        <div class="card chart-card products-card">
+          <div class="card-header">
+            <h2>Sum of Sales</h2>
+            <span class="card-subtitle">Top 10 by Product Name (click to drill through)</span>
+          </div>
+          <div class="bar-list" id="top-products-chart"></div>
+        </div>
+
+        <div class="right-column">
+          <div class="card chart-card category-card">
+            <div class="card-header">
+              <h2>Sum of Sales</h2>
+              <span class="card-subtitle">by Category</span>
+            </div>
+            <div class="donut-wrap" id="category-chart"></div>
+          </div>
+
+          <div class="card chart-card region-card">
+            <div class="card-header">
+              <h2>Sum of Sales</h2>
+              <span class="card-subtitle">by Region</span>
+            </div>
+            <div class="bar-list" id="region-chart"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- PAGE 2: PRODUCT PERFORMANCE DETAIL -->
+    <main id="view-detail" class="view">
+      <section class="slicer-bar detail-header-card">
+        <div class="detail-meta">
+          <span class="meta-label">CATEGORY</span>
+          <strong class="meta-value" id="detail-category">Technology</strong>
+        </div>
+        <div class="detail-meta">
+          <span class="meta-label">SUB-CATEGORY</span>
+          <strong class="meta-value" id="detail-subcategory">Copiers</strong>
+        </div>
+        <div class="detail-meta grow">
+          <label class="meta-label" for="product-select">PRODUCT</label>
+          <select id="product-select"></select>
+        </div>
+        <button class="back-btn" id="back-to-overview">&larr; Back to Sales Overview</button>
+      </section>
+
+      <section class="detail-grid">
+        <div class="card detail-table-card">
+          <h2 class="section-heading">Selected product sales</h2>
+          <table class="detail-table">
+            <thead>
+              <tr>
+                <th>SUM OF SALES</th>
+                <th>CATEGORY</th>
+                <th>SUB-CATEGORY</th>
+                <th>PRODUCT NAME</th>
+                <th>UNITS</th>
+              </tr>
+            </thead>
+            <tbody id="detail-table-body"></tbody>
+            <tfoot>
+              <tr>
+                <td colspan="5" class="total-row" id="detail-table-total">Total: $61,599.82</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <div class="detail-kpis">
+          <article class="card detail-kpi-card">
+            <span class="kpi-label">TOTAL SALES</span>
+            <strong class="detail-kpi-value" id="detail-sales">$61.60K</strong>
+          </article>
+          <article class="card detail-kpi-card">
+            <span class="kpi-label">TOTAL PROFIT</span>
+            <strong class="detail-kpi-value" id="detail-profit">$25.20K</strong>
+          </article>
+          <article class="card detail-kpi-card">
+            <span class="kpi-label">PROFIT MARGIN</span>
+            <strong class="detail-kpi-value" id="detail-margin">40.91%</strong>
+          </article>
+        </div>
+      </section>
+
+      <p class="footnote">
+        Interactive web view matching the Power BI drill-through export (Sales_Performance_Dashboard.pdf).
+      </p>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

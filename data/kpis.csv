@@ -1,0 +1,7 @@
+KPI,Value,Definition
+Total Sales,2297200.8603,SUM(Sales)
+Total Profit,286397.0217,SUM(Profit)
+Total Orders,5009,DISTINCTCOUNT(Order ID)
+Units Sold,37873,SUM(Quantity)
+Average Order Value,458.614665661809,Total Sales / Distinct Orders
+Profit Margin,0.124672172403156,Total Profit / Total Sales
